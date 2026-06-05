@@ -50,62 +50,67 @@ function FacultyDashboard() {
   if (loading) return <div className="p-8 text-slate-500">Loading requests...</div>;
 
   return (
-    <section className="space-y-6">
-      <div className="flex items-center justify-between">
+    <section className="space-y-6 animate-fadeIn">
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-950">My Requests</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-violet-600">REQUEST DIRECTORY</p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">My Requests</h1>
+          <p className="mt-1 text-xs text-slate-500">
             {user?.role === 'Technician' ? 'Manage your accepted repairs.' : 'Track and manage your reported issues.'}
           </p>
         </div>
         {user?.role !== 'Technician' && (
           <Link 
             to="/report-issue"
-            className="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-800"
+            className="rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-violet-600/15 transition-all duration-200 hover:bg-violet-700 hover:shadow-xl hover:shadow-violet-600/25 active:scale-[0.99]"
           >
             + Report New Issue
           </Link>
         )}
       </div>
 
-      {error && <div className="rounded-md bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+      {error && <div className="rounded-xl bg-rose-50 border border-rose-100 p-4 text-xs font-semibold text-rose-600">{error}</div>}
 
-      <div className="rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-left">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <table className="min-w-full divide-y divide-slate-100 text-left">
+            <thead className="bg-slate-50/75 text-[10px] font-bold uppercase tracking-wider text-slate-400">
               <tr>
-                <th className="px-4 py-3">Asset</th>
-                <th className="px-4 py-3">Description</th>
-                <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Actions</th>
+                <th className="px-6 py-3.5">Asset</th>
+                <th className="px-6 py-3.5">Description</th>
+                <th className="px-6 py-3.5">Date</th>
+                <th className="px-6 py-3.5">Status</th>
+                <th className="px-6 py-3.5">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 bg-white">
+            <tbody className="divide-y divide-slate-100 bg-white">
               {myRequests.length === 0 ? (
-                <tr><td colSpan="5" className="px-4 py-8 text-center text-slate-500">No requests found.</td></tr>
+                <tr>
+                  <td colSpan="5" className="px-6 py-12 text-center text-xs font-semibold text-slate-400">
+                    No requests found in your log.
+                  </td>
+                </tr>
               ) : myRequests.map((req) => (
-                <tr key={req.issue_id} className="hover:bg-slate-50">
-                  <td className="px-4 py-4 text-sm font-medium text-slate-950">{req.asset_name || req.asset_id}</td>
-                  <td className="px-4 py-4 text-sm text-slate-700 max-w-xs break-words whitespace-normal">
+                <tr key={req.issue_id} className="hover:bg-slate-50/50 transition-colors duration-150">
+                  <td className="px-6 py-4 text-xs font-bold text-slate-900">{req.asset_name || req.asset_id}</td>
+                  <td className="px-6 py-4 text-xs font-semibold text-slate-600 max-w-xs break-words whitespace-normal">
                     {editingId === req.issue_id ? (
                       <textarea
                         value={editDesc}
                         onChange={(e) => setEditDesc(e.target.value)}
-                        className="w-full rounded-md border-slate-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 text-sm p-2"
+                        className="w-full rounded-xl border border-slate-200 p-3 outline-none transition-all duration-200 focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 text-xs font-semibold"
                         rows="3"
                       />
                     ) : (
                       req.issue_description
                     )}
                   </td>
-                  <td className="px-4 py-4 text-sm text-slate-700">{new Date(req.created_at).toLocaleDateString()}</td>
-                  <td className="px-4 py-4 text-sm"><StatusBadge status={req.status === "Accepted" ? "Under Maintenance" : req.status === "Open" ? "Damaged" : "Working"} /></td>
-                  <td className="px-4 py-4 text-sm">
+                  <td className="px-6 py-4 text-xs font-semibold text-slate-500">{new Date(req.created_at).toLocaleDateString()}</td>
+                  <td className="px-6 py-4 text-xs"><StatusBadge status={req.status === "Accepted" ? "Under Maintenance" : req.status === "Open" ? "Damaged" : "Working"} /></td>
+                  <td className="px-6 py-4 text-xs">
                     {user?.role === 'Technician' ? (
                       <button 
-                        className="rounded-md border border-green-300 px-3 py-1.5 font-medium text-green-800 hover:bg-green-50" 
+                        className="rounded-lg border border-slate-200 px-3.5 py-1.5 font-bold text-slate-600 transition-all duration-200 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700" 
                         onClick={() => markFixed(req)}
                       >
                         Resolve
@@ -113,14 +118,15 @@ function FacultyDashboard() {
                     ) : (
                       req.status === "Open" && (
                         editingId === req.issue_id ? (
-                          <div className="flex gap-2">
-                            <button onClick={() => handleEditSave(req.issue_id)} className="text-teal-600 hover:text-teal-900 font-medium">Save</button>
-                            <button onClick={() => setEditingId(null)} className="text-slate-500 hover:text-slate-700">Cancel</button>
+                          <div className="flex items-center gap-3">
+                            <button onClick={() => handleEditSave(req.issue_id)} className="text-violet-600 hover:text-violet-800 font-bold transition-colors">Save</button>
+                            <span className="text-slate-300">|</span>
+                            <button onClick={() => setEditingId(null)} className="text-slate-400 hover:text-slate-600 font-bold transition-colors">Cancel</button>
                           </div>
                         ) : (
                           <button 
                             onClick={() => { setEditingId(req.issue_id); setEditDesc(req.issue_description); }}
-                            className="text-teal-600 hover:text-teal-900 font-medium"
+                            className="text-violet-600 hover:text-violet-800 font-bold transition-colors"
                           >
                             Edit
                           </button>
