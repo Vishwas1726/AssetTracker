@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+it-asset-tracker/node_modules/
+
+# Local Environment Files
+.env
+backend/.env
+backend/.env.local
+it-asset-tracker/.env
+it-asset-tracker/.env.local
+
+# Logs
+*.log
+backend/server.err.log
+backend/server.out.log
+it-asset-tracker/frontend.err.log
+it-asset-tracker/frontend.out.log
+
+# Build Outputs
+it-asset-tracker/build/
+
+# IDE and System Files
+.idea/
+.vscode/
+.gemini/
+.DS_Store
+Thumbs.db
